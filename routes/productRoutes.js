@@ -1,0 +1,10 @@
+const express=require('express');
+const routes=express.Router();
+const middileware=require('../middileware/authentication');
+const productcontroller=require('../controller/productcontroller');
+routes.post('/addproduct',middileware.verify,productcontroller.addproduct);
+routes.get('/getproducts',middileware.verify,productcontroller.getProducts);
+routes.get('/getproductbyid/:id',middileware.verify,productcontroller.getProductById);
+routes.put('/updateproduct/:id',middileware.verify,productcontroller.updateProduct);
+routes.delete('/deleteproduct/:id',middileware.verify,productcontroller.deleteProduct);
+module.exports=routes;

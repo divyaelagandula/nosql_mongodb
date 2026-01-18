@@ -1,0 +1,10 @@
+const express=require('express');
+const routes=express.Router();
+const cartcontroller=require('../controller/cartcontroller');
+const middileware=require('../middileware/authentication');
+routes.post('/addtocart',middileware.verify, cartcontroller.addtocart);    
+routes.get('/getcartproducts',middileware.verify, cartcontroller.getcartproducts);
+routes.post('/removefromcart',middileware.verify, cartcontroller.removefromcart);
+routes.get('/crate-order',middileware.verify, cartcontroller.createorder);
+routes.get('/getorders',middileware.verify, cartcontroller.getorders);
+module.exports=routes;
